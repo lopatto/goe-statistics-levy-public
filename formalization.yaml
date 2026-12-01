@@ -1,0 +1,104 @@
+version: v0.4
+
+project:
+  name: GOE Statistics for Lévy Matrices
+  description: >-
+    A Lean formalization of the two main theorems of "GOE Statistics for Lévy Matrices" by
+    Amol Aggarwal, Patrick Lopatto and Horng-Tzer Yau (J. Eur. Math. Soc. 23 (2021);
+    arXiv:1806.07363). The matrices are N × N real symmetric, with independent heavy-tailed
+    entries N^(-1/α)(Z + J) on or above the diagonal, where Z is symmetric α-stable and J is a
+    symmetric finite-variance perturbation, so the entries have infinite variance. Theorem 2.4
+    covers 1 < α < 2 and energies in any compact interval avoiding zero. Theorem 2.5 covers
+    energies in a neighborhood of zero for α in (0, 2) outside a countable exceptional set
+    with no accumulation point in (0, 2). In both regimes the formalization proves complete
+    eigenvector delocalization: for any δ, D > 0, with probability at least 1 - C N^(-D),
+    every unit eigenvector whose eigenvalue lies in the window has all coordinates bounded by
+    N^(δ - 1/2). It also proves fixed-energy universality: at each energy E in the window,
+    the local eigenvalue correlation functions, rescaled by the limiting density ρ_α(E),
+    converge to those of the Gaussian orthogonal ensemble.
+  authors: [Patrick Lopatto]
+  responsible_maintainers: [Patrick Lopatto]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.PR]
+  msc2020: ['60B20']
+
+sources:
+  - title: GOE Statistics for Lévy Matrices (local manuscript)
+    authors: [Amol Aggarwal, Patrick Lopatto, Horng-Tzer Yau]
+    type: paper
+    relationship: formalizes
+    note: Both parts of Theorems 2.4 and 2.5 in the formulation used by this development.
+  - title: GOE Statistics for Lévy Matrices
+    authors: [Amol Aggarwal, Patrick Lopatto, Horng-Tzer Yau]
+    id: arXiv:1806.07363v3
+    location: https://arxiv.org/abs/1806.07363v3
+    type: paper
+    relationship: adapts
+    note: >-
+      The published counterparts of the formalized results. The paper was published in
+      J. Eur. Math. Soc. 23 (2021), 3707–3800. The README describes the differences in formulation.
+
+related_formalizations:
+  - id: https://github.com/JYin80/Lean-Rigidity_arXiv-1007.4652/tree/bc7cca1390a9e92d199f987942aa04fe6a7bd3e4
+    relationship: builds-on
+    note: Reuses the finite Gaussian ensemble joint-density proof with its upstream source and license.
+  - id: https://github.com/JYin80/Lean-RBM1d_arXiv-2501.01718/tree/89e0161eccb8792a158bb31c67ace33aaf67c89c
+    relationship: adapts
+    note: Adapts the finite scalar subordination proof in Gaussian/ScalarEquation.lean.
+  - id: https://github.com/lopatto/ginoe-clt-public/tree/1a366f8c390b57b15af88bf5d12b320785c866f5/GinoeClt/Algebra
+    relationship: adapts
+    note: Uses the paired-permutation and orientation proof pattern in the Pfaffian arguments.
+
+status:
+  scope: >-
+    All four principal conclusions of Theorems 2.4 and 2.5 for real symmetric matrices
+    at fixed energy. The scope excludes the remarks on complex Hermitian matrices,
+    fixed-index gap statistics, weaker moment assumptions and physical predictions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6 family]
+      framework: OpenAI Codex
+      tool_setup: Codex agents in a managed Linux workspace with Lean, Lake and Lean Beam.
+    - method: agent
+      models: [Claude Opus 5.5]
+      prompting_notes: Assisted with editing the release documentation and Lean docstrings.
+  notes: >-
+    The human maintainer directed the statement revisions, scope and checkpoints.
+    Codex agents contributed substantially to Lean proof construction, source comparison,
+    review and mechanical validation. Total time and spend across sessions were not tracked.
+
+fidelity:
+  divergences: >-
+    The formalized statements follow the local manuscript, which uses
+    correlation measures with explicit ensemble-specific unfolding, the sector fixed point for
+    y(z), and α-Lévy wording with dependence of constants on the fixed entry law. Some
+    intermediate estimates use different exponent ranges. The README gives the mathematical
+    encodings and the relation to the public version.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex agents]
+  notes: >-
+    Separate agents compared the principal types, central definitions and key prerequisites
+    with the local manuscript and cited sources. Lean checks the final statements and their
+    axiom dependencies. Independent human peer review and protected Palomar verification
+    remain outside the recorded review.
+
+alignment:
+  namespace: LevyProbe
+  statements:
+    - source: Theorem 2.4, parts (1) and (2)
+      lean: LevyProbe.alpha12
+      module: Solution
+      status: proved
+    - source: Theorem 2.5, parts (1) and (2)
+      lean: LevyProbe.alpha02
+      module: Solution
+      status: proved

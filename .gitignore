@@ -1,0 +1,16 @@
+.lake/
+.elan/
+.lean-goe/
+.beam/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.ir
+*.trace
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["LevyProbe.alpha12", "LevyProbe.alpha02"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

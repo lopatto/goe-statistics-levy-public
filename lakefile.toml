@@ -1,0 +1,55 @@
+name = "GoeStatisticsLevy"
+version = "0.1.0"
+defaultTargets = ["Challenge", "CanonicalDefinitions", "Solution", "Reduction", "StatementChecks", "Gaussian", "Comparison", "EntryLaw", "Limiting", "Local", "Rigidity"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "CanonicalDefinitions"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Reduction"
+globs = ["Reduction", "Reduction.*"]
+
+[[lean_lib]]
+name = "StatementChecks"
+globs = ["StatementChecks", "StatementChecks.*"]
+
+[[lean_lib]]
+name = "Gaussian"
+globs = ["Gaussian.+"]
+
+[[lean_lib]]
+name = "Comparison"
+globs = ["Comparison.+"]
+
+[[lean_lib]]
+name = "EntryLaw"
+globs = ["EntryLaw.+"]
+
+[[lean_lib]]
+name = "Limiting"
+globs = ["Limiting.+"]
+
+[[lean_lib]]
+name = "Local"
+globs = ["Local.+"]
+
+[[lean_lib]]
+name = "Rigidity"
+globs = ["Rigidity.+"]
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
